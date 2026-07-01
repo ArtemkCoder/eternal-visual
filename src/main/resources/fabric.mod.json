@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "eternalvisual",
+  "version": "${version}",
+  "name": "Eternal Visual",
+  "description": "Визуальные эффекты и улучшения для Minecraft",
+  "authors": ["EternalVisual Team"],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/eternalvisual/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.eternalvisual.EternalVisualMod"],
+    "modmenu": []
+  },
+  "mixins": ["eternalvisual.mixins.json"],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
