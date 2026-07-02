@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eternal Visual</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #1a1a1a;
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        header {
+            background: #2a2a2a;
+            width: 100%;
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 2px solid #666;
+        }
+        header h1 { font-size: 2.5em; color: #ccc; }
+        header p { color: #999; margin-top: 10px; font-size: 1.1em; }
+        main { max-width: 800px; padding: 40px 20px; width: 100%; }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .card {
+            background: #2a2a2a;
+            border: 1px solid #555;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+        .card h3 { color: #ccc; margin-bottom: 10px; }
+        .card p { color: #999; font-size: 0.9em; }
+        .btn {
+            display: inline-block;
+            background: #555;
+            color: #e0e0e0;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 1.1em;
+            margin: 20px 0;
+            border: 1px solid #777;
+        }
+        .btn:hover { background: #666; }
+        footer {
+            margin-top: auto;
+            padding: 20px;
+            color: #666;
+            font-size: 0.85em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Eternal Visual</h1>
+        <p>Fabric мод для Minecraft 1.21.4 — серый полупрозрачный GUI</p>
+    </header>
+    <main>
+        <section style="text-align:center">
+            <p style="color:#aaa;font-size:1.1em">
+                Настрой визуал под себя: табы Визуалы, Мир, Частицы, Клиент, Прочее, Интерфейс.<br>
+                Полный контроль над графикой без лагов.
+            </p>
+            <a href="#" class="btn" onclick="alert('Релиз скоро!')">Скачать</a>
+        </section>
+
+        <div class="features">
+            <div class="card">
+                <h3>Визуалы</h3>
+                <p>Fullbright, настройки графики, плавность анимаций</p>
+            </div>
+            <div class="card">
+                <h3>Мир</h3>
+                <p>Погода, туман, дальность прорисовки, небо</p>
+            </div>
+            <div class="card">
+                <h3>Частицы</h3>
+                <p>Управление частицами, эффекты, производительность</p>
+            </div>
+            <div class="card">
+                <h3>Клиент</h3>
+                <p>Язык (en/ru), интерфейс, управление</p>
+            </div>
+            <div class="card">
+                <h3>Прочее</h3>
+                <p>Zoom, FPS, TPS, отладка, удобства</p>
+            </div>
+            <div class="card">
+                <h3>Интерфейс</h3>
+                <p>Меню, HUD, прозрачность, слоты</p>
+            </div>
+        </div>
+
+        <section style="text-align:center;margin-top:30px">
+            <h2 style="color:#ccc">Установка</h2>
+            <p style="color:#999;margin:15px 0">
+                Minecraft 1.21.4 + Fabric Loader ≥0.16.0<br>
+                Скачай JAR, кинь в mods/ — готово.
+            </p>
+            <p style="color:#666;font-size:0.85em">
+                Открытие меню — Правый Shift
+            </p>
+        </section>
+    </main>
+    <footer>
+        Eternal Visual &copy; 2026 &mdash; Open Source на <a href="https://github.com/ArtemkCoder/eternal-visual" style="color:#888">GitHub</a>
+    </footer>
+</body>
+</html>
