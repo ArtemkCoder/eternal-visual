@@ -11,11 +11,12 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 public class EternalVisualScreen extends Screen {
-    private static final int WIN_W = 320;
-    private static final int WIN_H = 260;
+    private static final int WIN_W = 420;
+    private static final int WIN_H = 280;
     private static final int TITLE_H = 24;
-    private static final int TAB_H = 20;
-    private static final int CONTENT_Y = TITLE_H + TAB_H + 4;
+    private static final int TAB_W = 80;
+    private static final int TAB_H = 24;
+    private static final int CONTENT_X = TAB_W + 4;
     private static final int BG = 0xAA3A3A3A;
     private static final int BORDER = 0xFF666666;
     private static final int TAB_ACTIVE = 0xFF555555;
@@ -53,12 +54,12 @@ public class EternalVisualScreen extends Screen {
 
     private void rebuild() {
         clearWidgets();
-        int x = wx + 10;
-        int y = wy + CONTENT_Y;
-        int w = WIN_W - 20;
+        int x = wx + CONTENT_X + 6;
+        int y = wy + TITLE_H + 6;
+        int w = WIN_W - CONTENT_X - 12;
 
         if (selTab == 3) {
-            addWidget(new ArrowButton(x, y, w, 20, Component.literal((langExpanded ? "\u25bc" : "\u25b6") + " Language: " + config.language).withStyle(s -> s.withFont(Minecraft.UNIFORM_FONT)), btn -> {
+            addWidget(new ArrowButton(x, y, w, 20, (langExpanded ? "\u25bc" : "\u25b6") + " Language: " + config.language, btn -> {
                 langExpanded = !langExpanded;
                 rebuild();
             }));
@@ -67,8 +68,13 @@ public class EternalVisualScreen extends Screen {
                 y = addLangButton(x, y, w, "English", "en_us");
                 addLangButton(x, y, w, "\u0420\u0443\u0441\u0441\u043a\u0438\u0439", "ru_ru");
             }
+            y += 28;
+            addRenderableWidget(Button.builder(
+                Component.literal("\u00a7e[\u2714] Fake Player"),
+                btn -> Minecraft.getInstance().setScreen(new FakePlayerScreen())
+            ).bounds(x + 20, y, w - 20, 20).build());
         } else {
-            addRenderableWidget(Button.builder(Component.literal("---").withStyle(s -> s.withFont(Minecraft.UNIFORM_FONT).withColor(net.minecraft.ChatFormatting.GRAY)), btn -> {}
+            addRenderableWidget(Button.builder(Component.literal("\u00a77---"), btn -> {}
             ).bounds(x, y, w, 20).build());
         }
     }
@@ -76,9 +82,7 @@ public class EternalVisualScreen extends Screen {
     private int addLangButton(int x, int y, int w, String label, String lang) {
         boolean active = config.language.equals(lang);
         addRenderableWidget(Button.builder(
-                Component.literal((active ? "\u2713 " : "  ") + label).withStyle(s -> active
-                    ? s.withFont(Minecraft.UNIFORM_FONT).withColor(net.minecraft.ChatFormatting.GREEN)
-                    : s.withFont(Minecraft.UNIFORM_FONT)),
+                Component.literal((active ? "\u00a7a\u2713 " : "  ") + label),
                 btn -> { config.language = lang; config.save(); rebuild(); }
         ).bounds(x + 20, y, w - 20, 18).build());
         return y + 20;
@@ -94,19 +98,20 @@ public class EternalVisualScreen extends Screen {
     private void drawWindow(GuiGraphics g, int mx, int my) {
         fillRound(g, wx, wy, WIN_W, WIN_H, BG);
         fillRound(g, wx, wy, WIN_W, TITLE_H, 0xFF555555);
-        g.drawCenteredString(font, Component.literal("Eternal Visual").withStyle(s -> s.withFont(Minecraft.UNIFORM_FONT).withBold(true)), wx + WIN_W / 2, wy + 7, 0xFFFFFFFF);
+        g.drawCenteredString(font, "\u00a7lEternal Visual", wx + WIN_W / 2, wy + 7, 0xFFFFFFFF);
         g.fill(wx, wy + TITLE_H, wx + WIN_W, wy + TITLE_H + 1, BORDER);
 
         for (int i = 0; i < 6; i++) {
-            int tx = wx + i * (WIN_W / 6);
-            int ty = wy + TITLE_H + 1;
-            int tw = WIN_W / 6;
-            boolean hover = mx >= tx && mx < tx + tw && my >= ty && my < ty + TAB_H;
+            int tx = wx + 2;
+            int ty = wy + TITLE_H + 4 + i * (TAB_H + 2);
+            boolean hover = mx >= tx && mx < tx + TAB_W && my >= ty && my < ty + TAB_H;
             int bg = i == selTab ? TAB_ACTIVE : (hover ? TAB_HOVER : TAB_INACTIVE);
-            g.fill(tx, ty, tx + tw, ty + TAB_H, bg);
-            if (i == selTab) g.fill(tx, ty + TAB_H - 2, tx + tw, ty + TAB_H, 0xFFAAAAAA);
-            g.drawCenteredString(font, Component.literal(TABS[i]).withStyle(s -> s.withFont(Minecraft.UNIFORM_FONT)), tx + tw / 2, ty + 5, i == selTab ? 0xFFFFFF : TEXT_DIM);
+            g.fill(tx, ty, tx + TAB_W, ty + TAB_H, bg);
+            if (i == selTab) g.fill(tx + TAB_W - 2, ty, tx + TAB_W, ty + TAB_H, 0xFFAAAAAA);
+            g.drawCenteredString(font, TABS[i], tx + TAB_W / 2, ty + 6, i == selTab ? 0xFFFFFF : TEXT_DIM);
         }
+
+        g.fill(wx + TAB_W + 2, wy + TITLE_H + 2, wx + TAB_W + 3, wy + WIN_H - 2, BORDER);
     }
 
     private void fillRound(GuiGraphics g, int x, int y, int w, int h, int color) {
@@ -123,10 +128,9 @@ public class EternalVisualScreen extends Screen {
                 dragOffY = (int) (my - wy);
                 return true;
             }
-            int tw = WIN_W / 6;
-            int tabsY = wy + TITLE_H + 1;
-            if (my >= tabsY && my < tabsY + TAB_H && mx >= wx && mx < wx + WIN_W) {
-                int idx = (int) ((mx - wx) / tw);
+            int tabsBaseY = wy + TITLE_H + 4;
+            if (mx >= wx + 2 && mx < wx + 2 + TAB_W && my >= tabsBaseY && my < tabsBaseY + 6 * (TAB_H + 2)) {
+                int idx = (int) ((my - tabsBaseY) / (TAB_H + 2));
                 if (idx >= 0 && idx < 6) {
                     selTab = idx;
                     langExpanded = false;
@@ -160,11 +164,9 @@ public class EternalVisualScreen extends Screen {
 
     static class ArrowButton extends AbstractWidget {
         private final java.util.function.Consumer<ArrowButton> onClick;
-        private final Component message;
 
-        public ArrowButton(int x, int y, int w, int h, Component text, java.util.function.Consumer<ArrowButton> onClick) {
-            super(x, y, w, h, text);
-            this.message = text;
+        public ArrowButton(int x, int y, int w, int h, String text, java.util.function.Consumer<ArrowButton> onClick) {
+            super(x, y, w, h, Component.literal(text));
             this.onClick = onClick;
         }
 
@@ -172,7 +174,7 @@ public class EternalVisualScreen extends Screen {
         public void renderWidget(GuiGraphics g, int mx, int my, float delta) {
             int bg = isHoveredOrFocused() ? 0xFF444444 : 0xFF333333;
             g.fill(getX(), getY(), getX() + getWidth(), getY() + getHeight(), bg);
-            g.drawCenteredString(Minecraft.getInstance().font, message, getX() + getWidth() / 2, getY() + 5, 0xFFE0E0E0);
+            g.drawCenteredString(Minecraft.getInstance().font, getMessage(), getX() + getWidth() / 2, getY() + 5, 0xFFE0E0E0);
         }
 
         @Override
